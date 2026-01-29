@@ -35,21 +35,9 @@ export const Scene3Title = ({ scrollYProgress }: Scene3Props) => {
       style={{ opacity: sceneOpacity }}
       className="absolute inset-0 flex items-center justify-center"
     >
-      {/* Background gradient */}
-      <div className="absolute inset-0 bg-gradient-to-b from-[#FFD4D9] via-cotton-candy to-[#D16B7A]" />
 
-      {/* Floating leaves - only show if not reduced motion */}
-      {!prefersReducedMotion && (
-        <div className="absolute inset-0 overflow-hidden pointer-events-none">
-          {Array.from({ length: leafCount }).map((_, i) => (
-            <FloatingLeaf
-              key={i}
-              delay={i * 2}
-              startY={10 + (i * 8) % 70} // Distribute vertically
-            />
-          ))}
-        </div>
-      )}
+
+
 
       {/* Grain overlay */}
       <div className="absolute inset-0 oil-painting-overlay pointer-events-none" />

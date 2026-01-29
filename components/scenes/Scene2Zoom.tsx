@@ -49,27 +49,14 @@ export const Scene2Zoom = ({ scrollYProgress }: Scene2Props) => {
     [1, 0.5, 0]
   )
 
-  // Background blur increases during zoom
-  const blurAmount = useTransform(
-    scrollYProgress,
-    [start, end],
-    [0, 20]
-  )
 
-  const blurFilter = useTransform(blurAmount, (v) => (v > 0 ? `blur(${v}px)` : 'none'))
 
   return (
     <motion.div
       style={{ opacity: sceneOpacity }}
       className="absolute inset-0 flex items-center justify-center"
     >
-      {/* Blurred background layer */}
-      <motion.div
-        style={{
-          filter: blurFilter
-        }}
-        className="absolute inset-0 bg-gradient-to-b from-cotton-candy/30 to-garnet/20"
-      />
+
 
       {/* Text container */}
       <div className="relative z-10 text-center flex items-center justify-center">

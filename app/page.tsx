@@ -8,6 +8,7 @@ import { Scene3Title } from '@/components/scenes/Scene3Title'
 import { Scene4Descent } from '@/components/scenes/Scene4Descent'
 import { Scene5Landing } from '@/components/scenes/Scene5Landing'
 import { SharedTitle } from '@/components/scenes/SharedTitle'
+
 import { useScrollProgress } from '@/hooks/useScrollProgress'
 
 /**
@@ -26,7 +27,7 @@ export default function Home() {
     <main className="relative">
       <ScrollContainer height="500vh">
         <div ref={containerRef} className="w-full h-full">
-          <FixedCanvas>
+          <FixedCanvas scrollYProgress={scrollYProgress}>
             {/* Scene 1: Ethereal Introduction */}
             <Scene1Clouds scrollYProgress={scrollYProgress} />
 
@@ -41,6 +42,8 @@ export default function Home() {
 
             {/* Shared Title: Animates across Scene 3 & 4 */}
             <SharedTitle scrollYProgress={scrollYProgress} />
+
+
 
             {/* Scene 5: Landing & Registration */}
             <Scene5Landing scrollYProgress={scrollYProgress} />
