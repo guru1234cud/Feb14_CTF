@@ -1,26 +1,154 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  /* Valentine's Color Palette */
+  --cotton-candy: #E38792;
+  --garnet: #4E0A0B;
+  --dusty-white: #F2EEE8;
+  --khaki: #9DAD71;
+
+  /* Background gradients */
+  --background: var(--dusty-white);
+  --foreground: var(--garnet);
+
+
 }
 
 @theme inline {
+  /* Custom Colors */
+  --color-cotton-candy: var(--cotton-candy);
+  --color-garnet: var(--garnet);
+  --color-dusty-white: var(--dusty-white);
+  --color-khaki: var(--khaki);
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+
+  /* Typography */
+  --font-display: var(--font-body);
+  --font-body: var(--font-body);
+
+  /* Custom Font Sizes */
+  --font-size-display-xl: 8rem;
+  --line-height-display-xl: 1;
+  --letter-spacing-display-xl: -0.02em;
+
+  --font-size-display-lg: 6rem;
+  --line-height-display-lg: 1;
+  --letter-spacing-display-lg: -0.02em;
+
+  /* Animations */
+  --animate-float: float 6s ease-in-out infinite;
+  --animate-drift: drift 20s linear infinite;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+/* Base Styles */
+* {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+html {
+  scroll-behavior: smooth;
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-body);
+  overscroll-behavior: none; /* Prevent pull-to-refresh jank */
+}
+
+/* Disable animations if user prefers reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  * {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Keyframe Animations */
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-20px);
+  }
+}
+
+@keyframes drift {
+  0% {
+    transform: translateX(-100px) rotate(0deg);
+  }
+  100% {
+    transform: translateX(calc(100vw + 100px)) rotate(360deg);
+  }
+}
+
+/* Utility Classes */
+
+/* Oil painting effect overlay */
+.oil-painting-overlay {
+  position: relative;
+  isolation: isolate;
+}
+
+.oil-painting-overlay::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image: url('/images/grain-texture.png');
+  background-size: 200px 200px;
+  opacity: 0.15;
+  mix-blend-mode: multiply;
+  pointer-events: none;
+}
+
+/* Soft focus effect */
+.soft-focus {
+  filter: contrast(0.95) saturate(1.1);
+}
+
+/* Sky gradient background */
+.bg-sky-gradient {
+  background: linear-gradient(
+    to bottom,
+    #FFE5E8 0%,
+    #FFD4D9 25%,
+    #E38792 75%,
+    #D16B7A 100%
+  );
+}
+
+/* Performance optimizations */
+.will-animate {
+  will-change: transform, opacity;
+}
+
+.gpu-accelerated {
+  transform: translateZ(0);
+  backface-visibility: hidden;
+}
+
+/* Custom scrollbar (optional, for desktop) */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--dusty-white);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--cotton-candy);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--garnet);
 }
